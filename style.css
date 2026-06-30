@@ -1,0 +1,217 @@
+/* ============================================================
+   Chapter Journalers Club — 自分探しジャーナル
+   International editorial black & white. White paper, black ink,
+   a few greys, no colour. Big serif chapter numerals bind the
+   contents; each chapter is read one page (card) at a time.
+   ============================================================ */
+
+:root {
+  --paper: #ffffff;
+  --ink: #141414;
+  --gray-1: #5e5e5e;   /* secondary text — AA on white */
+  --gray-2: #6f6f6f;   /* faint labels — AA on white */
+  --hair: #b8b8b8;     /* decorative grey for ticks/rules only (not text) */
+  --line: #e6e6e6;     /* hairlines */
+  --line-strong: #1d1d1d;
+  --panel: #f5f5f4;    /* quiet panels */
+
+  /* OS標準フォントのみ（外部リンクなし）。Mac中心想定で編集的な白黒に合う組み合わせ */
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;            /* 和文見出し＝明朝 */
+  --latin: "Didot", "Hoefler Text", "Bodoni 72", "Times New Roman", serif;    /* 欧文ディスプレイ＝ファッション編集的 */
+  --read: "Hoefler Text", "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif; /* 読み物の本文＝細く上品なクラシックセリフ（欧文）＋明朝（和文） */
+  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", system-ui, -apple-system, sans-serif; /* UIラベル・入力 */
+
+  --measure: 33rem;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0.018em;
+  font-feature-settings: "palt" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 0.6rem 1rem; z-index: 50; }
+.skip-link:focus { left: 0; }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- header / footer ---------- */
+.site-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: clamp(1.1rem, 3vw, 1.9rem) clamp(1.2rem, 5vw, 3rem);
+  max-width: 60rem; margin: 0 auto;
+  border-bottom: 1px solid var(--line);
+}
+.wordmark { display: inline-flex; align-items: baseline; gap: 0.7rem; text-decoration: none; color: var(--ink); }
+.wordmark-brand { font-family: var(--latin); font-weight: 500; font-size: clamp(1.45rem, 4vw, 1.85rem); letter-spacing: 0.26em; text-transform: uppercase; }
+.wordmark-sub { font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.36em; text-transform: uppercase; color: var(--gray-2); }
+.progress-readout { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gray-1); white-space: nowrap; }
+
+#app { max-width: 60rem; margin: 0 auto; padding: 0 clamp(1.2rem, 5vw, 3rem) 3rem; outline: none; }
+#app:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.site-foot { text-align: center; padding: 3rem 1.5rem 3.4rem; border-top: 1px solid var(--line); }
+.foot-note { font-family: var(--serif); font-weight: 600; font-size: 1rem; letter-spacing: 0.08em; margin: 0 0 0.5rem; }
+.foot-fine { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-2); margin: 0; }
+
+/* ============================================================
+   HOME
+   ============================================================ */
+.home-hero { padding: clamp(2.2rem, 7vw, 4rem) 0 clamp(1.6rem, 4vw, 2.4rem); max-width: var(--measure); }
+.home-eyebrow { font-family: var(--latin); font-style: italic; font-size: 1.18rem; letter-spacing: 0.04em; color: var(--gray-1); margin: 0 0 0.8rem; }
+.home-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 8vw, 3.7rem); line-height: 1.28; letter-spacing: 0.04em; margin: 0 0 1.5rem; }
+.home-lede { font-family: var(--read); color: var(--gray-1); margin: 0; font-size: 1.06rem; line-height: 2.05; letter-spacing: 0.02em; }
+
+/* 今日のつづき — the single, inviting next action */
+.resume {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.3rem 1rem;
+  text-decoration: none; color: var(--paper); background: var(--ink);
+  padding: clamp(1.4rem, 4vw, 2rem) clamp(1.4rem, 4vw, 2.2rem);
+  margin: 0 0 clamp(2.4rem, 6vw, 3.4rem);
+  transition: transform 0.3s var(--ease);
+}
+.resume:hover { transform: translateY(-2px); }
+.resume-kicker { grid-column: 1; font-size: 0.64rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.resume-title { grid-column: 1; font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.3; margin: 0.15rem 0; }
+.resume-meta { grid-column: 1; font-size: 0.78rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.6); }
+.resume-go { grid-column: 2; grid-row: 1 / span 3; align-self: center; font-size: 0.85rem; letter-spacing: 0.08em; white-space: nowrap; color: #fff; }
+
+/* contents — magazine index with big serif numerals + hairlines */
+.movement { margin: 0 0 clamp(1.8rem, 4vw, 2.6rem); }
+.movement-head { display: flex; align-items: baseline; gap: 0.8rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line-strong); margin-bottom: 0.4rem; }
+.movement-en { font-family: var(--latin); font-style: italic; font-size: 1.06rem; letter-spacing: 0.02em; color: var(--gray-1); }
+.movement-label { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; letter-spacing: 0.07em; margin: 0; }
+.movement-list { display: flex; flex-direction: column; }
+
+.entry { position: relative; display: grid; grid-template-columns: 3rem 1fr; align-items: baseline; gap: 0 1.1rem; padding: 1.1rem 0.2rem; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); transition: padding-left 0.25s var(--ease); }
+.entry:hover { padding-left: 0.5rem; }
+/* 章番号＝署名のDidot。二桁を等幅で定規のように整列（bodyのpaltを番号だけ無効化） */
+.entry-no { font-family: var(--latin); font-weight: 400; font-size: 2rem; color: var(--gray-1); letter-spacing: 0.01em; line-height: 1; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "palt" 0; }
+/* ステップ名＝本文と同じ細い古典セリフ（--read: Hoefler/Times＋明朝W3）。--serifだと英字が崩れるため--readが正 */
+.entry-title { font-family: var(--read); font-weight: 400; font-size: 1.02rem; line-height: 1.5; letter-spacing: 0.02em; color: var(--ink); }
+.entry:hover .entry-title { text-decoration: underline; text-decoration-color: var(--hair); text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
+.entry-rule { display: none; }
+.note-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); margin-left: 0.5rem; vertical-align: middle; }
+
+.entry.reached .entry-no { color: var(--ink); }
+.entry.current { }
+.entry.current .entry-no { color: var(--ink); }
+/* 現在地は罪悪感ゼロ：太字をやめ色だけで締める。栞がそこにある程度の気配 */
+.entry.current .entry-title { font-weight: 400; color: var(--ink); }
+.entry.current::before { content: ""; position: absolute; left: -0.9rem; top: 1.35rem; width: 4px; height: 4px; background: var(--ink); border-radius: 50%; }
+
+.toc-foot { margin-top: 0.6rem; color: var(--gray-1); font-size: 0.85rem; }
+.toc-foot p { margin: 0 0 0.6rem; }
+.foot-warn { color: var(--ink); }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; letter-spacing: 0.02em; }
+.linkish:hover { color: var(--gray-1); }
+
+/* ============================================================
+   READER — one card (page) at a time
+   ============================================================ */
+.reader { max-width: var(--measure); margin: 0 auto; padding: clamp(1.4rem, 4vw, 2.4rem) 0 1rem; perspective: 1300px; }
+
+.reader-top { margin-bottom: clamp(2.4rem, 6vw, 3.6rem); }
+.crumb { display: inline-block; font-size: 0.66rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gray-1); text-decoration: none; margin-bottom: 1.4rem; }
+.crumb:hover { color: var(--ink); }
+.crumb::before { content: "← "; }
+.reader-chapter { display: flex; align-items: baseline; gap: 0.7rem; font-family: var(--serif); font-weight: 500; font-size: 1.06rem; letter-spacing: 0.05em; margin: 0 0 0.5rem; }
+.reader-no { font-family: var(--latin); font-size: 1.6rem; color: var(--gray-1); }
+.reader-eyebrow { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-1); margin: 0 0 0.7rem; }
+.reader-en { font-family: var(--latin); font-style: italic; text-transform: none; letter-spacing: 0.03em; font-size: 0.95rem; color: var(--gray-1); }
+.reader-eyebrow .dot { color: var(--line-strong); }
+.reader-eyebrow .slash { color: var(--hair); }
+
+/* progress ticks */
+.ticks { display: flex; gap: 5px; flex-wrap: wrap; }
+.tick { width: 16px; height: 2px; background: var(--line); transition: background 0.3s var(--ease); }
+.tick.done { background: var(--gray-2); }
+.tick.on { background: var(--ink); }
+
+/* the card — turns like a page (direction-aware), smooth settle */
+.card { min-height: 42vh; backface-visibility: hidden; will-change: transform, opacity; }
+.card.turn-fwd { animation: turn-fwd 0.78s cubic-bezier(0.32, 0.04, 0.16, 1) both; transform-origin: left center; }
+.card.turn-back { animation: turn-back 0.78s cubic-bezier(0.32, 0.04, 0.16, 1) both; transform-origin: right center; }
+@keyframes turn-fwd {
+  from { opacity: 0; transform: rotateY(-26deg) translateX(36px); box-shadow: -40px 0 54px -30px rgba(0,0,0,0.30); }
+  35%  { opacity: 1; }
+  to   { opacity: 1; transform: rotateY(0) translateX(0); box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+@keyframes turn-back {
+  from { opacity: 0; transform: rotateY(26deg) translateX(-36px); box-shadow: 40px 0 54px -30px rgba(0,0,0,0.30); }
+  35%  { opacity: 1; }
+  to   { opacity: 1; transform: rotateY(0) translateX(0); box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+
+.card .c-para { margin: 0 0 1.5rem; font-family: var(--read); font-size: 1.12rem; line-height: 2.05; letter-spacing: 0.02em; }
+.card .c-para.indent { padding-left: 1.3rem; text-indent: -1.3rem; margin-bottom: 1rem; }
+.card .c-subhead { font-family: var(--serif); font-weight: 500; font-size: 1.32rem; letter-spacing: 0.05em; margin: 0 0 1.4rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--line-strong); }
+.card .c-para + .c-subhead, .card .c-tip + .c-subhead { margin-top: 2.5rem; }
+.card a { color: var(--ink); text-underline-offset: 3px; }
+
+.card .c-tip { background: var(--panel); padding: 1.2rem 1.3rem; border-left: 2px solid var(--ink); }
+.card .c-tip-head { margin: 0 0 0.4rem; font-weight: 500; letter-spacing: 0.06em; font-size: 0.78rem; text-transform: uppercase; color: var(--gray-1); }
+.card .c-tip-body { margin: 0 0 0.6rem; font-family: var(--read); font-size: 1.04rem; line-height: 2.0; }
+.card .c-tip-body:last-child { margin-bottom: 0; }
+
+/* closing card */
+.card-close { text-align: left; }
+.close-kicker { font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-1); margin: 0 0 0.6rem; }
+.close-title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.7rem, 5vw, 2.2rem); letter-spacing: 0.03em; margin: 0 0 1rem; }
+.close-note { font-family: var(--read); color: var(--gray-1); font-size: 1rem; line-height: 2.0; margin: 0 0 1.6rem; }
+.note-card { margin: 0 0 1.4rem; }
+.note-hint { font-size: 0.78rem; color: var(--gray-2); margin: 0 0 0.7rem; }
+.note-card textarea {
+  width: 100%; min-height: 9rem; resize: vertical;
+  border: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 1rem; line-height: 1.85; padding: 0.9rem 1rem;
+}
+.note-card textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+.note-saved { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--gray-1); margin: 0.5rem 0 0; min-height: 1em; }
+
+.bookmark-btn {
+  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+  padding: 0.75rem 1.5rem; cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.bookmark-btn:hover { background: var(--panel); }
+.bookmark-btn.on { background: var(--ink); color: var(--paper); }
+
+/* reader nav */
+.reader-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.4rem, 6vw, 3.4rem); padding-top: 1.7rem; border-top: 1px solid var(--line); }
+.nav-prev { font-size: 1.2rem; line-height: 1; color: var(--gray-1); text-decoration: none; padding: 0.4rem 0.6rem; }
+.nav-prev:hover { color: var(--ink); }
+.nav-prev.disabled { visibility: hidden; }
+.nav-next { margin-left: auto; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.nav-next.solid { background: var(--ink); color: var(--paper); padding: 0.85rem 1.8rem; transition: opacity 0.25s var(--ease); }
+.nav-next.solid:hover { opacity: 0.82; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 560px) {
+  body { line-height: 1.85; }
+  .site-head { flex-wrap: wrap; gap: 0.3rem 1rem; }
+  .progress-readout { flex-basis: 100%; }
+  .entry { grid-template-columns: 2.6rem 1fr; }
+  .resume { grid-template-columns: 1fr; }
+  .resume-go { grid-column: 1; grid-row: auto; margin-top: 0.7rem; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .resume:hover, .entry:hover { transform: none; }
+}
